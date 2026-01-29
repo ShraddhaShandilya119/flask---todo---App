@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+    <div class="login-box">
+        <h2>Login</h2>
+        
+        <!-- This form submits to the auth.login route -->
+        <form method="POST" action="{{ url_for('auth.login') }}">
+            <div class="form-group">
+                <label for="username">Username (or Email)</label>
+                <!-- Using name="user" to match simple session logic -->
+                <input type="text" id="username" name="user" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn">Log In</button>
+        </form>
+        
+        <p class="text-center mt-3" style="text-align: center; margin-top: 15px; font-size: 14px;">
+            Don't have an account? <a href="{{ url_for('auth.register') }}" style="color: var(--primary-color);">Register here</a>
+        </p>
+    </div>
+{% endblock %}
